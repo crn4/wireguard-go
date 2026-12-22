@@ -229,6 +229,58 @@ func Test_splitCoalescedMessages(t *testing.T) {
 			wantMsgLens: []int{1, 1, 1, 1},
 			wantErr:     true,
 		},
+		{
+			name: "second last empty last no split",
+			msgs: []ipv6.Message{
+				newMsg(0, 0),
+				newMsg(0, 0),
+				newMsg(0, 0),
+				newMsg(5, 0),
+			},
+			firstMsgAt:  2,
+			wantNumEval: 1,
+			wantMsgLens: []int{5, 0, 0, 0},
+			wantErr:     false,
+		},
+		{
+			name: "second last empty last split",
+			msgs: []ipv6.Message{
+				newMsg(0, 0),
+				newMsg(0, 0),
+				newMsg(0, 0),
+				newMsg(2, 1),
+			},
+			firstMsgAt:  2,
+			wantNumEval: 2,
+			wantMsgLens: []int{1, 1, 0, 0},
+			wantErr:     false,
+		},
+		{
+			name: "second last no split last empty payload",
+			msgs: []ipv6.Message{
+				newMsg(0, 0),
+				newMsg(0, 0),
+				newMsg(5, 0),
+				newMsg(0, 0),
+			},
+			firstMsgAt:  2,
+			wantNumEval: 1,
+			wantMsgLens: []int{5, 0, 0, 0},
+			wantErr:     false,
+		},
+		{
+			name: "second last empty last empty",
+			msgs: []ipv6.Message{
+				newMsg(0, 0),
+				newMsg(0, 0),
+				newMsg(0, 0),
+				newMsg(0, 0),
+			},
+			firstMsgAt:  2,
+			wantNumEval: 0,
+			wantMsgLens: []int{0, 0, 0, 0},
+			wantErr:     false,
+		},
 	}
 
 	for _, tt := range cases {
